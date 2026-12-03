@@ -21,7 +21,7 @@ export function sortReadingsBySlot(readings) {
 }
 
 async function lockUserRow(tx, userId) {
-  await tx.$executeRaw`SELECT id FROM users WHERE id = CAST(${userId} AS uuid) FOR UPDATE`;
+  await tx.$queryRaw`SELECT id FROM users WHERE id = CAST(${userId} AS uuid) FOR UPDATE`;
 }
 
 export async function createReading(userId, { readingDate, slot, value }) {

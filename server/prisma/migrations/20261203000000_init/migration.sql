@@ -36,3 +36,16 @@ CREATE UNIQUE INDEX "readings_user_id_reading_date_slot_key" ON "readings"("user
 
 -- AddForeignKey
 ALTER TABLE "readings" ADD CONSTRAINT "readings_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- Supabase Security Hardening: prevent public PostgREST exposure via anon/authenticated roles
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+        REVOKE ALL ON TABLE "users" FROM anon;
+        REVOKE ALL ON TABLE "readings" FROM anon;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+        REVOKE ALL ON TABLE "users" FROM authenticated;
+        REVOKE ALL ON TABLE "readings" FROM authenticated;
+    END IF;
+END $$;

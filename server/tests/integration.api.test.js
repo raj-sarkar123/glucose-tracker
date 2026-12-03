@@ -4,6 +4,9 @@ import request from 'supertest';
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'sweety_test_secret_key_for_jest_only';
 process.env.APP_TIMEZONE = process.env.APP_TIMEZONE || 'Asia/Kolkata';
+if (process.env.TEST_DATABASE_URL && !process.env.TEST_DIRECT_URL) {
+  process.env.TEST_DIRECT_URL = process.env.TEST_DATABASE_URL;
+}
 
 const { default: app } = await import('../src/app.js');
 const { default: prisma } = await import('../src/config/prisma.js');

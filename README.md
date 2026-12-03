@@ -132,32 +132,40 @@ npm install
 npm run install:all
 ```
 
-### 2. PostgreSQL Installation and Database Creation
+### 2. Supabase / PostgreSQL Database Setup
 
-If PostgreSQL is not installed yet:
-- **Windows / macOS**: Install from [postgresql.org/download](https://www.postgresql.org/download/) (or `winget install PostgreSQL.PostgreSQL.16` on Windows / `brew install postgresql@16` on macOS).
-- **Linux (Ubuntu/Debian)**: `sudo apt update && sudo apt install postgresql postgresql-contrib`
+Sweety is configured for **Supabase Managed PostgreSQL** (and also works with standard local PostgreSQL):
 
-Create the development database (and optional isolated test database):
-
-```sql
-CREATE DATABASE sweety;
-CREATE DATABASE sweety_test;
-```
+1. Create a project in [Supabase](https://supabase.com/).
+2. Open **Project Settings → Database → Connection string** (or **Connect** button at the top):
+   - Copy the **Transaction pooler** URI (port `6543`, with `?pgbouncer=true&sslmode=require`) for `DATABASE_URL`.
+   - Copy the **Session pooler** or **Direct connection** URI (port `5432`, with `?sslmode=require`) for `DIRECT_URL` (required by Prisma migrations).
+3. *(Optional for local PostgreSQL)*:
+   ```sql
+   CREATE DATABASE sweety;
+   CREATE DATABASE sweety_test;
+   ```
 
 ### 3. Environment Variable Configuration
 
-Copy `.env.example` to `.env` in the project root (or inside `server/.env`):
+Copy `.env.example` to `server/.env` so both Prisma CLI commands and the Express server load your database credentials automatically:
 
 ```bash
-cp .env.example .env
+cp .env.example server/.env
 ```
 
-Update the values in `.env`:
+Update the values in `server/.env`:
 
 ```env
-DATABASE_URL=postgresql://postgres:your_password@localhost:5432/sweety
-TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/sweety_test
+# Supabase Transaction Pooler (App runtime queries)
+DATABASE_URL="postgresql://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=require"
+
+# Supabase Session / Direct Connection (Prisma migrations)
+DIRECT_URL="postgresql://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:5432/postgres?sslmode=require"
+
+# Isolated test database (for Jest / Supertest)
+TEST_DATABASE_URL="postgresql://postgres.[TEST-PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=require"
+TEST_DIRECT_URL="postgresql://postgres.[TEST-PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:5432/postgres?sslmode=require"
 
 PORT=5000
 NODE_ENV=development
@@ -173,10 +181,11 @@ VITE_API_BASE_URL=/api/v1
 ```
 
 > **Note**: In development, `client/vite.config.js` proxies `/api` requests to `http://localhost:5000`, so `VITE_API_BASE_URL=/api/v1` keeps frontend and backend same-origin for seamless `HttpOnly` cookie handling.
+> Also, the initial SQL migration automatically revokes `anon` and `authenticated` PostgREST privileges on `users` and `readings` when running on Supabase so sensitive user data (`password_hash`) is never exposed via Supabase's public Data API.
 
 ### 4. Prisma Generation & Migrations
 
-Generate the Prisma client and apply the SQL migrations:
+Generate the Prisma client and apply the SQL migrations to Supabase:
 
 ```bash
 npm run prisma:generate
