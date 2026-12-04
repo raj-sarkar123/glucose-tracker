@@ -109,7 +109,6 @@ export default function Dashboard() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-700">
@@ -142,7 +141,6 @@ export default function Dashboard() {
           </div>
         ) : (
           <>
-            {/* Today's Stats */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatCard
                 title="Today's Readings"
@@ -174,7 +172,6 @@ export default function Dashboard() {
               />
             </div>
 
-            {/* Today's Readings & Slot Progress */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
               <div className="space-y-4 lg:col-span-3">
                 <div className="flex items-center justify-between">

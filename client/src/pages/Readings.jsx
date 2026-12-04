@@ -120,7 +120,6 @@ export default function Readings() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Page Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">Glucose Readings</h1>
@@ -138,7 +137,6 @@ export default function Readings() {
           </button>
         </div>
 
-        {/* Filters */}
         <div className="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
           <DateSelector
             id="readings-date-filter"
@@ -187,7 +185,6 @@ export default function Readings() {
           </div>
         </div>
 
-        {/* Content */}
         {loading ? (
           <LoadingSpinner label="Loading your glucose readings..." />
         ) : error ? (
@@ -215,7 +212,6 @@ export default function Readings() {
           />
         ) : (
           <>
-            {/* Desktop Table */}
             <div className="hidden md:block">
               <ReadingTable
                 readings={readings}
@@ -224,7 +220,6 @@ export default function Readings() {
               />
             </div>
 
-            {/* Mobile Cards */}
             <div className="space-y-3 md:hidden">
               {readings.map((reading) => (
                 <ReadingCard
@@ -236,7 +231,6 @@ export default function Readings() {
               ))}
             </div>
 
-            {/* Pagination */}
             {pagination && pagination.totalPages > 1 && (
               <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-xs">
                 <p className="text-xs font-medium text-slate-500">

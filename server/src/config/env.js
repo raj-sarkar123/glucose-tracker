@@ -5,7 +5,6 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load server/.env first if present, then root .env as fallback
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -21,7 +20,6 @@ const directUrl =
     ? process.env.TEST_DIRECT_URL
     : process.env.DIRECT_URL || databaseUrl;
 
-// Ensure Prisma schema env("DIRECT_URL") is populated when running via app/tests
 if (directUrl && !process.env.DIRECT_URL) {
   process.env.DIRECT_URL = directUrl;
 }
@@ -36,7 +34,6 @@ export function validateEnv() {
   }
 
   try {
-    // Validate that APP_TIMEZONE is a valid IANA timezone
     Intl.DateTimeFormat('en-CA', { timeZone: env.APP_TIMEZONE });
   } catch {
     throw new Error(`Invalid APP_TIMEZONE: ${env.APP_TIMEZONE}`);

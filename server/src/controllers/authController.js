@@ -9,7 +9,7 @@ function getCookieOptions() {
     secure: env.COOKIE_SECURE,
     sameSite: env.COOKIE_SECURE ? 'none' : 'lax',
     path: '/',
-    maxAge: 24 * 60 * 60 * 1000, // 1 day
+    maxAge: 24 * 60 * 60 * 1000,
   };
 }
 

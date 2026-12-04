@@ -49,7 +49,6 @@ export default function Reports() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        {/* Header & Date Selector */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-end">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">Glucose Reports</h1>
@@ -77,7 +76,6 @@ export default function Reports() {
           </div>
         ) : (
           <div className="space-y-6">
-            {/* Daily Report */}
             <ReportSummary
               title="Daily Report"
               subtitle="Readings and summary statistics for the selected date"
@@ -95,7 +93,6 @@ export default function Reports() {
               </div>
             </ReportSummary>
 
-            {/* Month-to-Date Report */}
             <ReportSummary
               title="Month-to-Date Report"
               subtitle="Inclusive summary from the 1st of the selected month through the selected date"
@@ -107,7 +104,6 @@ export default function Reports() {
               />
             </ReportSummary>
 
-            {/* Previous Month Report */}
             <ReportSummary
               title="Previous Monthly Report"
               subtitle="Complete statistics for the entire previous calendar month"

@@ -1,6 +1,5 @@
 import request from 'supertest';
 
-// Ensure test environment defaults before loading app/env
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'sweety_test_secret_key_for_jest_only';
 process.env.APP_TIMEZONE = process.env.APP_TIMEZONE || 'Asia/Kolkata';
@@ -311,16 +310,12 @@ describe('Sweety API Integration Tests (PostgreSQL + Prisma)', () => {
       agent = request.agent(app);
       await agent.post('/api/v1/auth/login').send({ email, password: pass });
 
-      // Seed controlled readings across dates for exact math assertions:
-      // 2025-12-20 (previous year December)
       await agent.post('/api/v1/readings').send({ readingDate: '2025-12-20', slot: 'morning', value: 95 });
       await agent.post('/api/v1/readings').send({ readingDate: '2025-12-20', slot: 'after_dinner', value: 140 });
 
-      // 2026-09-10 and 2026-09-25 (September 2026)
       await agent.post('/api/v1/readings').send({ readingDate: '2026-09-10', slot: 'morning', value: 100 });
       await agent.post('/api/v1/readings').send({ readingDate: '2026-09-25', slot: 'after_lunch', value: 155 });
 
-      // 2026-10-01 and 2026-10-15 (October 2026) + 2026-10-20 (outside Oct 15 MTD)
       await agent.post('/api/v1/readings').send({ readingDate: '2026-10-01', slot: 'morning', value: 90 });
       await agent.post('/api/v1/readings').send({ readingDate: '2026-10-15', slot: 'after_dinner', value: 130 });
       await agent.post('/api/v1/readings').send({ readingDate: '2026-10-15', slot: 'morning', value: 110 });
@@ -339,7 +334,7 @@ describe('Sweety API Integration Tests (PostgreSQL + Prisma)', () => {
         statistics: {
           highest: 160,
           lowest: 110,
-          average: 136.3, // (110+145+160+130)/4 = 136.25 -> 136.3
+          average: 136.3,
           totalReadings: 4,
         },
       });
@@ -354,13 +349,12 @@ describe('Sweety API Integration Tests (PostgreSQL + Prisma)', () => {
     test('18. Correct month-to-date boundaries', async () => {
       const res = await agent.get('/api/v1/reports/month-to-date?date=2026-10-15');
       expect(res.status).toBe(200);
-      // Includes 2026-10-01 (90) and 2026-10-15 (110,145,160,130); excludes 2026-10-20 (220)
       expect(res.body.data.startDate).toBe('2026-10-01');
       expect(res.body.data.endDate).toBe('2026-10-15');
       expect(res.body.data.statistics).toEqual({
         highest: 160,
         lowest: 90,
-        average: 127, // (90+110+145+160+130)/5 = 635/5 = 127
+        average: 127,
         totalReadings: 5,
       });
     });

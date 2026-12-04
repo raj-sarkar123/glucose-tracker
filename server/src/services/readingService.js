@@ -102,7 +102,6 @@ export async function getReadings(userId, { date, startDate, endDate, slot, page
     }),
   ]);
 
-  // Keep readings sorted by date desc, and within the same date by predefined slot order
   const formatted = rawReadings.map(formatReadingDto).sort((a, b) => {
     if (a.readingDate !== b.readingDate) {
       return a.readingDate > b.readingDate ? -1 : 1;

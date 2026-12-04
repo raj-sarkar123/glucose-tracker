@@ -11,8 +11,8 @@ import { parseAndValidateGlucoseValue, validateReadingPayload } from '../src/val
 describe('Date & Business Timezone Utilities', () => {
   test('validates calendar dates strictly', () => {
     expect(isValidDateString('2026-10-15')).toBe(true);
-    expect(isValidDateString('2024-02-29')).toBe(true); // leap year
-    expect(isValidDateString('2025-02-29')).toBe(false); // non-leap year
+    expect(isValidDateString('2024-02-29')).toBe(true);
+    expect(isValidDateString('2025-02-29')).toBe(false);
     expect(isValidDateString('2026-04-31')).toBe(false);
     expect(isValidDateString('2026-13-01')).toBe(false);
     expect(isValidDateString('15-10-2026')).toBe(false);

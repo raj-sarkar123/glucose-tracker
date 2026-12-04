@@ -37,7 +37,6 @@ export function validateReadingPayload(payload) {
   const body = payload && typeof payload === 'object' ? payload : {};
   const errors = [];
 
-  // 1. Validate readingDate
   let readingDate = typeof body.readingDate === 'string' ? body.readingDate.trim() : '';
   if (!readingDate) {
     errors.push({ field: 'readingDate', message: 'Reading date is required.' });
@@ -47,7 +46,6 @@ export function validateReadingPayload(payload) {
     errors.push({ field: 'readingDate', message: 'Date cannot be in the future.' });
   }
 
-  // 2. Validate slot
   const slot = typeof body.slot === 'string' ? body.slot.trim() : '';
   if (!slot) {
     errors.push({ field: 'slot', message: 'Time slot is required.' });
@@ -58,7 +56,6 @@ export function validateReadingPayload(payload) {
     });
   }
 
-  // 3. Validate glucose value
   const parsedValue = parseAndValidateGlucoseValue(body.value);
   if (parsedValue.error) {
     errors.push({ field: 'value', message: parsedValue.error });

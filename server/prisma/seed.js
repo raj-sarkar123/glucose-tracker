@@ -65,13 +65,11 @@ async function seed() {
 
   const sampleReadings = [];
 
-  // Today: 2 readings (allows testing adding remaining 2 slots on Dashboard)
   sampleReadings.push(
     { date: todayStr, slot: 'morning', value: 104 },
     { date: todayStr, slot: 'after_breakfast', value: 142 }
   );
 
-  // Earlier in current month: a full day with all 4 slots filled (if day > 1)
   if (day > 1) {
     const fullDayInCurrentMonth = formatDateStr(year, month, Math.max(1, day - 1));
     sampleReadings.push(
@@ -90,17 +88,13 @@ async function seed() {
     );
   }
 
-  // Previous month: rich dataset across multiple dates for Monthly Report & Charts
   const prevDates = [
-    // Date with all 4 slots filled
     { d: 2, slot: 'morning', value: 112 },
     { d: 2, slot: 'after_breakfast', value: 158 },
     { d: 2, slot: 'after_lunch', value: 171 },
     { d: 2, slot: 'after_dinner', value: 139 },
-    // Date with 2 readings
     { d: 8, slot: 'morning', value: 101 },
     { d: 8, slot: 'after_dinner', value: 128 },
-    // Additional dates for month trend
     { d: 14, slot: 'morning', value: 96 },
     { d: 14, slot: 'after_breakfast', value: 136 },
     { d: 14, slot: 'after_lunch', value: 149 },
