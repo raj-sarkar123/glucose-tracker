@@ -352,4 +352,4 @@ All responses follow a consistent JSON envelope:
 
 ## Screenshots
 
-*(Add screenshots of the Dashboard, Readings Management modal/table, and Reports trend charts after running locally.)*
+![alt text](<Screenshot (1510).png>) ![alt text](<Screenshot (1509).png>) ![alt text](<Screenshot (1508).png>) ![alt text](<Screenshot (1507).png>) ![alt text](<Screenshot (1506).png>) ![alt text](<Screenshot (1505).png>) ![alt text](<Screenshot (1504).png>) ![alt text](<Screenshot (1503).png>)
